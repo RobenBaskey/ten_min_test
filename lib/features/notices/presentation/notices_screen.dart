@@ -36,8 +36,9 @@ class NoticesScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(context.tr(LocaleKeys.notices_title)),
         actions: [
-          // Only once notices are on screen, as in the wireframes.
-          if (notices case AsyncData(:final value))
+          // Only when there are notices, as in the wireframes.
+          if (notices case AsyncData(:final value)
+              when value.notices.isNotEmpty)
             TextButton(
               onPressed: value.unreadCount == 0 || value.savingAll
                   ? null
