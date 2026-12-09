@@ -11,6 +11,16 @@ sealed class NoticeEvent {}
 /// A pull to refresh failed; the old list is still shown.
 final class RefreshFailed extends NoticeEvent {}
 
+/// A swipe changed a notice's read state; the snackbar offers Undo.
+final class ReadStateToggled extends NoticeEvent {
+  ReadStateToggled(this.noticeId, {required this.isRead});
+
+  final String noticeId;
+
+  /// The new state after the swipe.
+  final bool isRead;
+}
+
 /// Saving one notice's read state failed and the change was undone.
 final class ReadStateSaveFailed extends NoticeEvent {
   ReadStateSaveFailed(this.noticeId, {required this.wantedRead});

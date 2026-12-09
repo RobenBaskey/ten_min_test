@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -7,6 +9,7 @@ import '../controllers/notice_filter.dart';
 import '../controllers/notices_controller.dart';
 import 'notice_card.dart';
 import 'state_message.dart';
+import 'swipe_to_toggle_read.dart';
 
 /// The notices under the current filter, as a sliver. When the filter leaves
 /// nothing to show it fills the space with a friendly message instead.
@@ -40,13 +43,20 @@ class NoticeListSliver extends ConsumerWidget {
         separatorBuilder: (_, _) => SizedBox(height: spacing.sm),
         itemBuilder: (context, index) {
           final notice = notices[index];
-          return NoticeCard(
+          final controller = ref.read(noticesControllerProvider.notifier);
+          void toggle() => unawaited(controller.toggleRead(notice.id));
+          return SwipeToToggleRead(
             key: ValueKey(notice.id),
-            notice: notice,
-            serverTime: board.serverTime,
-            expanded: notice.id == expandedId,
-            onTap: () =>
-                ref.read(noticesControllerProvider.notifier).open(notice.id),
+            id: notice.id,
+            isRead: notice.isRead,
+            onToggle: toggle,
+            child: NoticeCard(
+              notice: notice,
+              serverTime: board.serverTime,
+              expanded: notice.id == expandedId,
+              onTap: () => controller.open(notice.id),
+              onToggleRead: toggle,
+            ),
           );
         },
       ),

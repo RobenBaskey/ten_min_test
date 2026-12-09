@@ -26,6 +26,9 @@ class NoticesController extends _$NoticesController {
   final _sinceLastTap = Stopwatch();
   String? _lastTappedId;
 
+  /// Saves still on their way to the server, by notice id.
+  final _inFlight = <String, Future<void>>{};
+
   /// True while a "couldn't save" snackbar may still be on screen.
   bool _saveFailureShown = false;
 
@@ -83,6 +86,27 @@ class NoticesController extends _$NoticesController {
 
   Future<void> markRead(String id) => _saveReadState(id, isRead: true);
 
+  /// A swipe: flip the notice between read and unread, and tell the screen
+  /// so it can offer Undo.
+  Future<void> toggleRead(String id) async {
+    final board = _board;
+    if (board == null || board.savingIds.contains(id)) return;
+    final notice = board.notices.where((n) => n.id == id).firstOrNull;
+    if (notice == null) return;
+
+    final isRead = !notice.isRead;
+    _emit(ReadStateToggled(id, isRead: isRead));
+    await _saveReadState(id, isRead: isRead);
+  }
+
+  /// Undo for a swipe. Waits for the swipe's own save to finish first, so a
+  /// quick Undo is never dropped by the double-save guard.
+  Future<void> undoToggle(String id, {required bool isRead}) async {
+    await _inFlight[id];
+    if (!ref.mounted) return;
+    await _saveReadState(id, isRead: isRead);
+  }
+
   /// Marks every unread notice read at once. If the save fails, exactly
   /// those notices go back to unread.
   Future<void> markAllRead() async {
@@ -136,6 +160,19 @@ class NoticesController extends _$NoticesController {
       ),
     );
 
+    final save = _sendReadState(id, isRead: isRead);
+    _inFlight[id] = save;
+    try {
+      await save;
+    } finally {
+      // Only forget this save, not a newer one for the same notice.
+      _inFlight.removeWhere(
+        (key, value) => key == id && identical(value, save),
+      );
+    }
+  }
+
+  Future<void> _sendReadState(String id, {required bool isRead}) async {
     try {
       await (isRead ? _repository.markRead(id) : _repository.markUnread(id));
       if (!ref.mounted) return;

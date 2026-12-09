@@ -5,9 +5,12 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/locale_keys.g.dart';
 import '../../../../core/l10n/relative_time.dart';
 import '../../../../core/theme/theme_x.dart';
+import '../../domain/notice_category.dart';
 import '../controllers/notice_filter.dart';
+import 'category_style.dart';
 
-/// The filter chips. "Unread" carries the unread count badge.
+/// The filter chips: All, Unread (with the unread count badge), then one
+/// per category. A single choice, so it reads like the wireframe.
 class NoticeFilterBar extends ConsumerWidget {
   const NoticeFilterBar({super.key, required this.unreadCount});
 
@@ -40,6 +43,11 @@ class NoticeFilterBar extends ConsumerWidget {
             context.tr(LocaleKeys.filters_unread),
             count: unreadCount,
           ),
+          for (final category in NoticeCategory.values)
+            chip(
+              NoticeFilter.category(category),
+              context.tr(category.labelKey),
+            ),
         ],
       ),
     );

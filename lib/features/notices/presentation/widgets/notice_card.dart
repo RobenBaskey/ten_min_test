@@ -1,10 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/locale_keys.g.dart';
 import '../../../../core/l10n/relative_time.dart';
 import '../../../../core/theme/theme_x.dart';
 import '../../domain/notice.dart';
+import 'attachment_chip.dart';
 import 'category_style.dart';
 
 /// One notice. Tapping opens it in place to show the full text.
@@ -19,12 +21,17 @@ class NoticeCard extends StatelessWidget {
     required this.serverTime,
     required this.expanded,
     required this.onTap,
+    required this.onToggleRead,
   });
 
   final Notice notice;
   final DateTime serverTime;
   final bool expanded;
   final VoidCallback onTap;
+
+  /// Same as a swipe. Offered to screen readers as a custom action, since
+  /// a swipe is hard to discover without sight.
+  final VoidCallback onToggleRead;
 
   static const _motion = Duration(milliseconds: 220);
 
@@ -58,8 +65,27 @@ class NoticeCard extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: spacing.xxs),
-                Text(
-                  meta,
+                Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(text: meta),
+                      // A small hint, while closed, that there is a link.
+                      if (notice.link != null && !expanded)
+                        WidgetSpan(
+                          alignment: PlaceholderAlignment.middle,
+                          child: Padding(
+                            padding: EdgeInsetsDirectional.only(
+                              start: spacing.xs,
+                            ),
+                            child: Icon(
+                              Icons.attach_file,
+                              size: context.text.bodySmall?.fontSize,
+                              color: context.colors.onSurfaceVariant,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
                   style: context.text.bodySmall?.copyWith(
                     color: context.colors.onSurfaceVariant,
                   ),
@@ -71,9 +97,18 @@ class NoticeCard extends StatelessWidget {
                   child: expanded
                       ? Padding(
                           padding: EdgeInsets.only(top: spacing.sm),
-                          child: Text(
-                            notice.body(lang),
-                            style: context.text.bodyMedium,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                notice.body(lang),
+                                style: context.text.bodyMedium,
+                              ),
+                              if (notice.link case final link?) ...[
+                                SizedBox(height: spacing.sm),
+                                AttachmentChip(link: link),
+                              ],
+                            ],
                           ),
                         )
                       : const SizedBox(width: double.infinity),
@@ -94,6 +129,13 @@ class NoticeCard extends StatelessWidget {
             ? LocaleKeys.notices_collapse_hint
             : LocaleKeys.notices_expand_hint,
       ),
+      customSemanticsActions: {
+        CustomSemanticsAction(
+          label: context.tr(
+            unread ? LocaleKeys.swipe_mark_read : LocaleKeys.swipe_mark_unread,
+          ),
+        ): onToggleRead,
+      },
       child: Card(
         child: InkWell(
           onTap: onTap,

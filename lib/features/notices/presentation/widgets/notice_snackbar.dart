@@ -42,6 +42,21 @@ void showNoticeSnackBar(
     ReadStateSaveFailed(wantedRead: false) => SnackBar(
       content: Text(context.tr(LocaleKeys.feedback_mark_unread_failed)),
     ),
+    ReadStateToggled(:final noticeId, :final isRead) => SnackBar(
+      content: Text(
+        context.tr(
+          isRead
+              ? LocaleKeys.feedback_marked_read
+              : LocaleKeys.feedback_marked_unread,
+        ),
+      ),
+      persist: false,
+      action: SnackBarAction(
+        label: context.tr(LocaleKeys.actions_undo),
+        onPressed: () =>
+            unawaited(controller.undoToggle(noticeId, isRead: !isRead)),
+      ),
+    ),
     // Handled above: it only clears the old failure snackbar.
     SaveRecovered() => null,
     MarkAllReadFailed() => withRetry(
