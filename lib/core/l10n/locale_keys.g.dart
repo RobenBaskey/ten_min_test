@@ -26,6 +26,7 @@ abstract class LocaleKeys {
   static const time_hours_ago = 'time.hours_ago';
   static const time_yesterday = 'time.yesterday';
   static const time = 'time';
+  static const states_loading = 'states.loading';
   static const states_empty_title = 'states.empty_title';
   static const states_empty_body = 'states.empty_body';
   static const states_caught_up_title = 'states.caught_up_title';

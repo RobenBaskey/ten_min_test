@@ -1,0 +1,54 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../../core/theme/theme_x.dart';
+import '../controllers/notice_board.dart';
+import '../controllers/notice_filter.dart';
+import 'notice_card.dart';
+import 'state_message.dart';
+
+/// The notices under the current filter, as a sliver. When the filter leaves
+/// nothing to show it fills the space with a friendly message instead.
+class NoticeListSliver extends ConsumerWidget {
+  const NoticeListSliver({super.key, required this.board});
+
+  final NoticeBoard board;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final notices = ref.watch(visibleNoticesProvider);
+    final expandedId = ref.watch(expandedNoticeProvider);
+    final spacing = context.spacing;
+
+    if (notices.isEmpty) {
+      final filter = ref.watch(noticeFilterControllerProvider);
+      return SliverFillRemaining(
+        hasScrollBody: false,
+        child: switch (filter) {
+          UnreadNoticesFilter() => const StateMessage.caughtUp(),
+          CategoryNoticesFilter() => const StateMessage.emptyCategory(),
+          AllNoticesFilter() => const StateMessage.noNotices(),
+        },
+      );
+    }
+
+    return SliverPadding(
+      padding: EdgeInsets.all(spacing.lg),
+      sliver: SliverList.separated(
+        itemCount: notices.length,
+        separatorBuilder: (_, _) => SizedBox(height: spacing.sm),
+        itemBuilder: (context, index) {
+          final notice = notices[index];
+          return NoticeCard(
+            key: ValueKey(notice.id),
+            notice: notice,
+            serverTime: board.serverTime,
+            expanded: notice.id == expandedId,
+            onTap: () =>
+                ref.read(expandedNoticeProvider.notifier).toggle(notice.id),
+          );
+        },
+      ),
+    );
+  }
+}

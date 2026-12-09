@@ -38,6 +38,7 @@
     "yesterday": "Yesterday"
   },
   "states": {
+    "loading": "Loading notices",
     "empty_title": "No notices yet",
     "empty_body": "New notices from your school show up here",
     "caught_up_title": "You're all caught up",
