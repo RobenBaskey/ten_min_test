@@ -1,0 +1,90 @@
+{
+  "app": {
+    "title": "নোটিশ ১০১"
+  },
+  "notices": {
+    "title": "নোটিশ",
+    "mark_all_read": "সব পড়া হয়েছে",
+    "new": "নতুন",
+    "unread_status": "অপঠিত",
+    "read_status": "পঠিত",
+    "expand_hint": "খুলতে ট্যাপ করুন",
+    "collapse_hint": "বন্ধ করতে ট্যাপ করুন",
+    "unread_count": {
+      "zero": "কোনো অপঠিত নোটিশ নেই",
+      "one": "{}টি অপঠিত নোটিশ",
+      "other": "{}টি অপঠিত নোটিশ"
+    }
+  },
+  "filters": {
+    "all": "সব",
+    "unread": "অপঠিত"
+  },
+  "categories": {
+    "exams": "পরীক্ষা",
+    "classes": "ক্লাস",
+    "general": "সাধারণ"
+  },
+  "time": {
+    "just_now": "এইমাত্র",
+    "minutes_ago": {
+      "one": "{} মিনিট আগে",
+      "other": "{} মিনিট আগে"
+    },
+    "hours_ago": {
+      "one": "{} ঘণ্টা আগে",
+      "other": "{} ঘণ্টা আগে"
+    },
+    "yesterday": "গতকাল"
+  },
+  "states": {
+    "empty_title": "এখনো কোনো নোটিশ নেই",
+    "empty_body": "আপনার স্কুলের নতুন নোটিশ এখানে দেখা যাবে",
+    "caught_up_title": "সব নোটিশ পড়া হয়ে গেছে",
+    "caught_up_body": "এই মুহূর্তে কোনো অপঠিত নোটিশ নেই।",
+    "category_empty_title": "এখানে এখনো কিছু নেই",
+    "category_empty_body": "এই বিভাগে কোনো নোটিশ নেই।",
+    "error_title": "নোটিশ লোড করা যায়নি",
+    "error_body": "ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।"
+  },
+  "actions": {
+    "retry": "আবার চেষ্টা",
+    "undo": "ফিরিয়ে নিন"
+  },
+  "feedback": {
+    "mark_read_failed": "পড়া হিসেবে চিহ্নিত করা যায়নি",
+    "mark_unread_failed": "অপঠিত হিসেবে চিহ্নিত করা যায়নি",
+    "mark_all_failed": "সব পড়া হিসেবে চিহ্নিত করা যায়নি",
+    "marked_read": "পড়া হিসেবে চিহ্নিত",
+    "marked_unread": "অপঠিত হিসেবে চিহ্নিত",
+    "all_marked_read": "সব নোটিশ পড়া হয়েছে",
+    "refresh_failed": "নোটিশ রিফ্রেশ করা যায়নি",
+    "link_failed": "লিংকটি খোলা যায়নি"
+  },
+  "attachment": {
+    "label": "সংযুক্তি",
+    "semantics": "সংযুক্ত লিংক খুলুন"
+  },
+  "swipe": {
+    "mark_read": "পড়া হয়েছে",
+    "mark_unread": "অপঠিত করুন"
+  },
+  "settings": {
+    "menu": "সেটিংস",
+    "language": "ভাষা",
+    "theme": "থিম",
+    "theme_system": "সিস্টেম",
+    "theme_light": "লাইট",
+    "theme_dark": "ডার্ক",
+    "lang_en": "English",
+    "lang_bn": "বাংলা"
+  },
+  "debug": {
+    "open": "ডিবাগ সুইচ",
+    "subtitle": "প্রতিটি সুইচ একবার কাজ করে, তারপর নিজে থেকে বন্ধ হয়ে যায়।",
+    "fail_next_load": "পরের লোড ব্যর্থ করুন",
+    "fail_next_save": "পরের সেভ ব্যর্থ করুন",
+    "return_empty": "পরের লোডে খালি তালিকা দিন",
+    "reload": "এখনই রিলোড করুন"
+  }
+}

@@ -1,0 +1,72 @@
+// DO NOT EDIT. This is code generated via package:easy_localization/generate.dart
+
+// ignore_for_file: constant_identifier_names
+
+abstract class LocaleKeys {
+  static const app_title = 'app.title';
+  static const app = 'app';
+  static const notices_title = 'notices.title';
+  static const notices_mark_all_read = 'notices.mark_all_read';
+  static const notices_new = 'notices.new';
+  static const notices_unread_status = 'notices.unread_status';
+  static const notices_read_status = 'notices.read_status';
+  static const notices_expand_hint = 'notices.expand_hint';
+  static const notices_collapse_hint = 'notices.collapse_hint';
+  static const notices_unread_count = 'notices.unread_count';
+  static const notices = 'notices';
+  static const filters_all = 'filters.all';
+  static const filters_unread = 'filters.unread';
+  static const filters = 'filters';
+  static const categories_exams = 'categories.exams';
+  static const categories_classes = 'categories.classes';
+  static const categories_general = 'categories.general';
+  static const categories = 'categories';
+  static const time_just_now = 'time.just_now';
+  static const time_minutes_ago = 'time.minutes_ago';
+  static const time_hours_ago = 'time.hours_ago';
+  static const time_yesterday = 'time.yesterday';
+  static const time = 'time';
+  static const states_empty_title = 'states.empty_title';
+  static const states_empty_body = 'states.empty_body';
+  static const states_caught_up_title = 'states.caught_up_title';
+  static const states_caught_up_body = 'states.caught_up_body';
+  static const states_category_empty_title = 'states.category_empty_title';
+  static const states_category_empty_body = 'states.category_empty_body';
+  static const states_error_title = 'states.error_title';
+  static const states_error_body = 'states.error_body';
+  static const states = 'states';
+  static const actions_retry = 'actions.retry';
+  static const actions_undo = 'actions.undo';
+  static const actions = 'actions';
+  static const feedback_mark_read_failed = 'feedback.mark_read_failed';
+  static const feedback_mark_unread_failed = 'feedback.mark_unread_failed';
+  static const feedback_mark_all_failed = 'feedback.mark_all_failed';
+  static const feedback_marked_read = 'feedback.marked_read';
+  static const feedback_marked_unread = 'feedback.marked_unread';
+  static const feedback_all_marked_read = 'feedback.all_marked_read';
+  static const feedback_refresh_failed = 'feedback.refresh_failed';
+  static const feedback_link_failed = 'feedback.link_failed';
+  static const feedback = 'feedback';
+  static const attachment_label = 'attachment.label';
+  static const attachment_semantics = 'attachment.semantics';
+  static const attachment = 'attachment';
+  static const swipe_mark_read = 'swipe.mark_read';
+  static const swipe_mark_unread = 'swipe.mark_unread';
+  static const swipe = 'swipe';
+  static const settings_menu = 'settings.menu';
+  static const settings_language = 'settings.language';
+  static const settings_theme = 'settings.theme';
+  static const settings_theme_system = 'settings.theme_system';
+  static const settings_theme_light = 'settings.theme_light';
+  static const settings_theme_dark = 'settings.theme_dark';
+  static const settings_lang_en = 'settings.lang_en';
+  static const settings_lang_bn = 'settings.lang_bn';
+  static const settings = 'settings';
+  static const debug_open = 'debug.open';
+  static const debug_subtitle = 'debug.subtitle';
+  static const debug_fail_next_load = 'debug.fail_next_load';
+  static const debug_fail_next_save = 'debug.fail_next_save';
+  static const debug_return_empty = 'debug.return_empty';
+  static const debug_reload = 'debug.reload';
+  static const debug = 'debug';
+}
