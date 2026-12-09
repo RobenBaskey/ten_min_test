@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/app.dart';
+import 'app/di.dart';
 import 'core/l10n/app_locales.dart';
 import 'core/storage/shared_preferences_provider.dart';
 
@@ -21,7 +22,10 @@ Future<void> main() async {
       path: AppLocales.path,
       useOnlyLangCode: true,
       child: ProviderScope(
-        overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          ...dataBindings(),
+        ],
         child: const NoticeApp(),
       ),
     ),
