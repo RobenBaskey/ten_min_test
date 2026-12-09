@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -21,17 +23,30 @@ class NoticesScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(noticeEventsProvider, (_, event) {
-      if (event != null) showNoticeSnackBar(context, event);
-    });
-
     final notices = ref.watch(noticesControllerProvider);
     final controller = ref.read(noticesControllerProvider.notifier);
+
+    ref.listen(noticeEventsProvider, (_, event) {
+      if (event != null) {
+        showNoticeSnackBar(context, event, controller: controller);
+      }
+    });
 
     return Scaffold(
       appBar: AppBar(
         title: Text(context.tr(LocaleKeys.notices_title)),
-        actions: [if (!kReleaseMode) const DebugButton(), const SettingsMenu()],
+        actions: [
+          // Only once notices are on screen, as in the wireframes.
+          if (notices case AsyncData(:final value))
+            TextButton(
+              onPressed: value.unreadCount == 0 || value.savingAll
+                  ? null
+                  : () => unawaited(controller.markAllRead()),
+              child: Text(context.tr(LocaleKeys.notices_mark_all_read)),
+            ),
+          if (!kReleaseMode) const DebugButton(),
+          const SettingsMenu(),
+        ],
       ),
       body: RefreshIndicator(
         onRefresh: controller.refresh,

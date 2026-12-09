@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/theme/theme_x.dart';
 import '../controllers/notice_board.dart';
 import '../controllers/notice_filter.dart';
+import '../controllers/notices_controller.dart';
 import 'notice_card.dart';
 import 'state_message.dart';
 
@@ -45,7 +46,7 @@ class NoticeListSliver extends ConsumerWidget {
             serverTime: board.serverTime,
             expanded: notice.id == expandedId,
             onTap: () =>
-                ref.read(expandedNoticeProvider.notifier).toggle(notice.id),
+                ref.read(noticesControllerProvider.notifier).open(notice.id),
           );
         },
       ),

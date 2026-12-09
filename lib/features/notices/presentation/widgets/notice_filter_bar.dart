@@ -79,11 +79,19 @@ class _FilterChoice extends StatelessWidget {
           if (showBadge) ...[
             SizedBox(width: context.spacing.xs),
             Badge(
-              label: Text(
-                formatCount(count, locale: context.locale.languageCode),
-                semanticsLabel: context.plural(
-                  LocaleKeys.notices_unread_count,
-                  count,
+              // The number pops when it changes, so the count-down is
+              // visible the moment a notice is opened.
+              label: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 200),
+                transitionBuilder: (child, animation) =>
+                    ScaleTransition(scale: animation, child: child),
+                child: Text(
+                  formatCount(count, locale: context.locale.languageCode),
+                  key: ValueKey(count),
+                  semanticsLabel: context.plural(
+                    LocaleKeys.notices_unread_count,
+                    count,
+                  ),
                 ),
               ),
               backgroundColor: selected ? colors.onPrimary : colors.primary,

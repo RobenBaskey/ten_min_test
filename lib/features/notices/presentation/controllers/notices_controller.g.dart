@@ -9,14 +9,26 @@ part of 'notices_controller.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 /// Loads the notice board and owns every change to it.
+///
+/// Read changes are optimistic: the list updates at once, the save goes to
+/// the server afterwards, and a failed save is undone with a snackbar that
+/// offers Retry.
 
 @ProviderFor(NoticesController)
 final noticesControllerProvider = NoticesControllerProvider._();
 
 /// Loads the notice board and owns every change to it.
+///
+/// Read changes are optimistic: the list updates at once, the save goes to
+/// the server afterwards, and a failed save is undone with a snackbar that
+/// offers Retry.
 final class NoticesControllerProvider
     extends $AsyncNotifierProvider<NoticesController, NoticeBoard> {
   /// Loads the notice board and owns every change to it.
+  ///
+  /// Read changes are optimistic: the list updates at once, the save goes to
+  /// the server afterwards, and a failed save is undone with a snackbar that
+  /// offers Retry.
   NoticesControllerProvider._()
     : super(
         from: null,
@@ -36,9 +48,13 @@ final class NoticesControllerProvider
   NoticesController create() => NoticesController();
 }
 
-String _$noticesControllerHash() => r'eed79c6e357d208ec6b5c4fe3cc7ce8af638b562';
+String _$noticesControllerHash() => r'f254600c50c2bdab42db14af5333ed716f421d7a';
 
 /// Loads the notice board and owns every change to it.
+///
+/// Read changes are optimistic: the list updates at once, the save goes to
+/// the server afterwards, and a failed save is undone with a snackbar that
+/// offers Retry.
 
 abstract class _$NoticesController extends $AsyncNotifier<NoticeBoard> {
   FutureOr<NoticeBoard> build();
